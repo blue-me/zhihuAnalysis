@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知乎评论分析器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{min-width:340px;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Microsoft YaHei',sans-serif;font-size:14px;color:#1a1a2e}h1{font-size:18px;text-align:center;margin-bottom:16px}label{display:block;font-size:12px;color:#666;margin:8px 0 4px}input,select{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px}button{width:100%;padding:10px;border:none;border-radius:6px;font-size:14px;cursor:pointer;margin-top:8px}.btn-start{background:#4a90d9;color:#fff}.btn-start:hover{background:#357abd}.btn-start:disabled{background:#aaa;cursor:not-allowed}.btn-export{background:#e8e8e8;color:#333}#status{padding:8px;border-radius:6px;margin-top:12px;font-size:13px;text-align:center}.status-ready{background:#e8f5e9;color:#2e7d32}.status-running{background:#fff3e0;color:#e65100}.status-error{background:#ffebee;color:#c62828}
+</style>
+</head>
+<body>
+<h1>🔌 知乎评论分析器</h1>
+<label for="maxItems">单次最大采集数</label>
+<input id="maxItems" type="number" value="200" min="10" max="500">
+<label for="scrollMin">滚动间隔最小值（秒）</label>
+<input id="scrollMin" type="number" value="3" min="1" max="10">
+<label for="scrollMax">滚动间隔最大值（秒）</label>
+<input id="scrollMax" type="number" value="5" min="1" max="10">
+<label for="dateFrom">起始日期（可选）</label>
+<input id="dateFrom" type="date">
+<label for="dateTo">截止日期（可选）</label>
+<input id="dateTo" type="date">
+<label for="format">导出格式</label>
+<select id="format"><option value="md">Markdown (.md)</option><option value="txt">纯文本 (.txt)</option><option value="doc">Word (.doc)</option></select>
+<button id="btnStart" class="btn-start">▶ 开始采集</button>
+<button id="btnResume" class="btn-start" style="background:#00897b; display:none">📋 继续收集</button>
+<button id="btnPause" class="btn-start" style="background:#e65100; display:none">⏸ 暂停收集</button>
+<button id="btnClear" class="btn-start" style="background:#757575; display:none">🗑 清理缓存</button>
+<div id="progress" style="margin-top:8px; font-size:12px; color:#666; text-align:center"></div>
+<div id="status" class="status-ready">🟢 就绪 — 请打开知乎问题页面后点击开始</div>
+<hr style="margin:12px 0;border:0;border-top:1px solid #ddd">
+<details>
+<summary style="cursor:pointer;font-weight:bold;margin-bottom:8px">🤖 LLM 配置（持久化存储）</summary>
+<label for="llmEndpoint">API 地址</label>
+<input id="llmEndpoint" placeholder="https://api.deepseek.com/v1/chat/completions">
+<label for="llmKey">API Key</label>
+<input id="llmKey" type="password" placeholder="sk-...">
+<label for="llmModel">模型</label>
+<input id="llmModel" placeholder="deepseek-v4-pro">
+<label for="llmPrompt">System Prompt（可选，留空用默认）</label>
+<textarea id="llmPrompt" rows="3" placeholder="你是一个内容分析师。请根据以下知乎回答，分析整体观点倾向、主要论点和情绪基调。如果可以，你需要展示出不同观点的占比，同时如果时间跨度足够长的话，你还需要分析出随着时间推进而发生的观点演变。如果有独树一帜的回答，你也可以进行说明。用中文回复，控制在1000字以内。" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;resize:vertical;font-family:inherit"></textarea>
+<button id="btnSaveLLM" class="btn-export">💾 保存配置</button>
+<button id="btnAnalyze" class="btn-start" style="background:#e67e22">📤 发送 LLM 分析</button>
+<div id="llmStatus" style="margin-top:8px;font-size:12px;color:#666"></div>
+</details>
+<script src="panel.js"></script>
+</body>
+</html>

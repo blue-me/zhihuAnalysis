@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "知乎评论分析器",
+  "version": "0.1.0",
+  "description": "本地采集知乎问题页面评论，通过 LLM 分析评论区风向",
+  "permissions": ["storage", "downloads", "sidePanel"],
+  "host_permissions": [
+    "*://www.zhihu.com/*"
+  ],
+  "side_panel": {
+    "default_path": "src/popup/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.zhihu.com/question/*"],
+      "js": ["src/content-script/index.ts"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "src/service-worker/index.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "知乎评论分析器 — 点击打开侧边栏"
+  }
+}

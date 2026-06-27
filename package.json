@@ -1,0 +1,22 @@
+{
+  "name": "zhihu-comment-analyzer",
+  "version": "0.1.0",
+  "description": "知乎评论区分析浏览器扩展 — 本地采集评论并通过 LLM 分析风向",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "vite build && node -e \"import('fs').then(f=>f.cpSync('src/popup/panel.js','dist/src/popup/panel.js'))\"",
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "preview": "vite build --mode production"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.254",
+    "@vitest/ui": "^4.1.9",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "vite-plugin-web-extension": "^4.0.0",
+    "vitest": "^4.1.9"
+  }
+}
